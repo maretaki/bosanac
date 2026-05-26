@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bosanac Generator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div class="container">
+
+        <div class="main-card">
+
+            <h1 class="title">
+                🇧🇦 BOSANAC GENERATOR 🇧🇦
+            </h1>
+
+            <p class="subtitle">
+                Unesi podatke i saznaj kakav si Bosanac.
+            </p>
+
+            <form method="POST" class="generator-form">
+
+                <div class="input-group">
+
+                    <label>Ime</label>
+
+                    <input
+                        type="text"
+                        name="ime"
+                        placeholder="Upiši ime..."
+                        required
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Datum rođenja</label>
+
+                    <input
+                        type="date"
+                        name="datum"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    GENERIŠI BOSANCA
+                </button>
+
+            </form>
+
+            {% if rezultat %}
+
+            <div class="result-card">
+
+                <div class="result-image-wrap">
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + rezultat.image) }}"
+                        alt="Bosanac"
+                        class="result-image"
+                    >
+
+                </div>
+
+                <div class="result-content">
+
+                    <h2 class="result-title">
+                        {{ rezultat.ime }}
+                    </h2>
+
+                    <p class="result-date">
+                        Datum rođenja:
+                        {{ rezultat.datum }}
+                    </p>
+
+                    <div class="funny-box">
+
+                        <p class="funny-text">
+                            {{ rezultat.opis }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
